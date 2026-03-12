@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Para ti mi amor❤️</title>
+
+<style>
+
+body{
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+font-family: Arial;
+text-align:center;
+color:white;
+overflow:hidden;
+}
+
+button{
+margin-top:200px;
+padding:15px 40px;
+font-size:22px;
+background:#ff4d6d;
+color:white;
+border:none;
+border-radius:15px;
+cursor:pointer;
+}
+
+#carta{
+display:none;
+margin-top:50px;
+font-size:22px;
+width:80%;
+margin-left:auto;
+margin-right:auto;
+}
+
+.corazon{
+position:fixed;
+top:-10px;
+color:red;
+animation:caer linear infinite;
+}
+
+@keyframes caer{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(100vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Hola amor ❤️</h1>
+
+<button onclick="abrirCarta()">Haz clic aquí</button>
+
+<div id="carta">
+
+<h2>Una carta para ti</h2>
+
+<p>
+La verdad es que me tienes bien emocionado y me gustraria pasar todo el timepo contigo.
+eres lo mejor que me ha pasado y quiero estar contigo siempre y hacerte feliz.
+porque me haces tan feliz cuando estoy a tu lado, las palabras sobran y las emocioes que siento por ti.
+se desvordan en mi corazón, eres lo mejor que me ha pasado y quiero estar contigo siempre.
+Siempre estaras en mi corazon  y quiero que seaps que me tienes bien contento.
+</p>
+
+<h3>Llevamos juntos:</h3>
+
+<p id="contador"></p>
+
+<p>❤️</p>
+
+</div>
+
+<audio id="musica" autoplay loop>
+<source src="Cornelio Vega y Su Dinastia 15 Besos (Estudio).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function abrirCarta(){
+document.getElementById("carta").style.display="block";
+document.getElementById("musica").play();
+}
+
+let fechaInicio = new Date("2023-12-22");
+
+function actualizarTiempo(){
+
+let ahora = new Date();
+let diferencia = ahora - fechaInicio;
+
+let dias = Math.floor(diferencia / (1000*60*60*24));
+
+document.getElementById("contador").innerHTML = dias + " días juntos ❤️";
+
+}
+
+setInterval(actualizarTiempo,1000);
+
+for(let i=0;i<30;i++){
+let corazon=document.createElement("div");
+corazon.innerHTML="❤️";
+corazon.className="corazon";
+corazon.style.left=Math.random()*100+"%";
+corazon.style.fontSize=(15+Math.random()*25)+"px";
+corazon.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(corazon);
+}
+
+</script>
+
+</body>
+</html>
